@@ -1,0 +1,19 @@
+name: Auto Sync Fork
+
+on:
+  schedule:
+    # 每天 UTC 2:00（北京时间上午 10:00）自动同步一次
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sync fork with upstream
+        run: gh repo sync ishowman/RSSHub -b master
+        env:
+          GH_TOKEN: ${{ github.token }}
